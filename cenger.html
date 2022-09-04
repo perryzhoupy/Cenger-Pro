@@ -1,0 +1,52 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <link href="./css/mdui.min.css" rel="stylesheet">
+    <script src="./js/mdui.min.js"></script>
+    <script src="./js/jquery.min.js"></script>
+    <title></title>
+</head>
+<body class="mdui-theme-primary-indigo mdui-theme-accent-pink" style="user-select: none;">
+    <div class="mdui-container-fluid">
+        <div class="mdui-appbar mdui-appbar-fixed">
+            <div class="mdui-toolbar mdui-color-theme">
+                <span class="mdui-typo-headline">Cenger</span>
+                <div class="mdui-toolbar-spacer"></div>
+                <a href="javascript:window.location.reload();" class="mdui-btn mdui-btn-icon">
+                    <i class="mdui-icon material-icons">refresh</i>
+                </a>
+                <a id="exitApp" class="mdui-btn mdui-btn-icon">
+                    <i class="mdui-icon material-icons">exit_to_app</i>
+                </a>
+            </div>
+
+        </div>
+
+        <br /><br /><br /><br />
+
+        <ul class="mdui-list mdui-row-xs-4 mdui-hidden">
+        </ul>
+        <br /><br /><br /><br /><br /><br /><br />
+        <div class="mdui-row mdui-shadow-20" style="position:fixed;bottom:0%;width:100%;background-color:#eee">
+            <div class="mdui-col-xs-8">
+                <div class="mdui-textfield mdui-textfield-floating-label">
+                    <i class="mdui-icon material-icons">textsms</i>
+                    <label class="mdui-textfield-label">Message</label>
+                    <textarea class="mdui-textfield-input" rows="3" style="width:100%" id="msg"></textarea>
+                </div>
+            </div>
+            <div class="mdui-col-xs-4">
+                <br />
+                <div class="mdui-textfield mdui-center">
+                    <input class="mdui-textfield-input" type="text" placeholder="Send to..." id="sendTo" />
+                </div>
+                <button class="mdui-btn mdui-color-theme-accent mdui-ripple mdui-center" id="sendMsgBtn">
+                    Send
+                </button>
+            </div>
+        </div>
+    </div>
+   
+    <script src="./cenger.js"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+
+<link href="./css/mdui.min.css" rel="stylesheet">
+<script src="./js/mdui.min.js"></script>
+<script src="./js/jquery.min.js"></script>
+<script>
+    if (typeof module === 'object') { window.jQuery = window.$ = module.exports; };
+    const ipcRenderer = require('electron').ipcRenderer;
+    window.onload = (function () {
+        if ((getPar('server') == '' || getPar('server') == null || getPar('server') == undefined)) {
+            infos = ipcRenderer.sendSync('newChatLoaded');
+            window.location.href = window.location.href + "?server=" + infos.server + "&username=" + infos.username + "&password=" + infos.password + "&friend=" + infos.friend;
+            //console.log(window.location.href + "?server=" + infos.server + "&username=" + infos.username + "&password=" + infos.password + "&friend=" + infos.friend)
+            /*$('.mdui-container').get('chatbox.html', {
+                server: infos.server,
+                username: infos.username,
+                password: infos.password,
+                friend: infos.friend
+            }, function (data,status) {
+                $('.mdui-container').html(data);
+            })*/
+        }
+
+        else {
+            $('title').text(getPar('friend') + ' - ' + getPar('username') + '@' + getPar('server'))
+            $.post("http://" + getPar('server') + "/cenger.php", {
+                op: "show_msg_with_friend",
+                username: getPar('username'),
+                password: getPar('password'),
+                friend: getPar('friend'),
+            }, function (data, status) {
+                if (data == '1') {
+                    document.write('failed');
+                    return;
+
+                } else {
+                    var msgs = data.split('\\n');
+                    console.log(msgs);
+                    for (var i = 0; i < msgs.length; i += 3) {
+                        var items = '';
+                        if (i >= msgs.length - 4) {
+                            items += "<a href='#textend' id='textend' name='textend' class=mdui-hidden>textend</a>"
+                        }
+                        if (msgs[i] == '0') {
+                            items += "<div class=mdui-col-xs-12>";
+                            items += "<div class='mdui-chip mdui-float-right'>";
+                            items += "<span class=mdui-chip-title>" + msgs[i + 1] + "</span>";
+                            items += "<span class=mdui-chip-icon>" + getPar('username').split('')[0] + "</span>";
+                            items += "</div><br>";
+                            if (msgs[i + 2] != '0000-00-00 00:00:00') {
+                                items += "<div class='mdui-typo-caption-opacity mdui-float-right'>" + msgs[i + 2] + "</div>";
+                            }
+                            items += "</div>";
+                            $('#texts').append(items);
+                        }
+                        if (msgs[i] == '1') {
+                            items += "<div class=mdui-col-xs-12>";
+                            items += "<div class='mdui-chip mdui-float-left'>";
+                            items += "<span class=mdui-chip-icon>" + getPar('friend').split('')[0] + "</span>";
+                            items += "<span class=mdui-chip-title>" + msgs[i + 1] + "</span>";
+                            items += "</div><br>";
+                            if (msgs[i + 2] != '0000-00-00 00:00:00') {
+                                items += "<div class='mdui-typo-caption-opacity'>" + msgs[i + 2] + "</div>";
+                            }
+                            items += "</div>";
+                            $('#texts').append(items);
+                        }
+
+                    }
+                    $('#textend').click();
+                    window.scrollTo(0, document.documentElement.offsetHeight - window.innerHeight)
+                }
+            });
+        }
+
+    })
+        
+    
+    function getPar(par) {
+        //获取当前URL
+        var local_url = document.location.href;
+        //获取要取得的get参数位置
+        var get = local_url.indexOf(par + "=");
+        if (get == -1) {
+            return false;
+        }
+        //截取字符串
+        var get_par = local_url.slice(par.length + get + 1);
+        //判断截取后的字符串是否还有其他get参数
+        var nextPar = get_par.indexOf("&");
+        if (nextPar != -1) {
+            get_par = get_par.slice(0, nextPar);
+        }
+        return get_par;
+    }
+    
+    //document.write("User:" + getPar('username') + '<br/>');
+    //document.write("Friend:" + getPar('friend') + '<br/>');
+    function sendMsg() {
+        if ($('input').val() == '') {
+            mdui.snackbar({
+                message: 'Nothing in the field',
+                timeout: 1000,
+                position: 'right-top'
+            });
+            return;
+        }
+        $.post("http://" + getPar('server') + "/cenger.php", {
+            op: "send",
+            username: getPar('username'),
+            password: getPar('password'),
+            receiver: getPar('friend'),
+            text: $('input').val()
+        }, function (data, status) {
+            if (data == '0') {
+                mdui.snackbar({
+                    message: 'OK',
+                    timeout: 1000,
+                    position: 'right-top',
+                    onClosed: function () {
+                        window.location.reload();
+                    }
+                });
+
+            } else {
+                mdui.snackbar({
+                    message: 'Something went wrong.',
+                    timeout: 1000,
+                    position: 'right-top',
+                    onClosed: function () {
+                        window.location.reload();
+                    }
+                });
+            }
+        });
+    }
+    $('.mdui-textfield').on("keydown", function (e) {
+        if (e.keyCode == 13) {
+            sendMsg();
+        }
+    })
+</script>
+<title></title>
+<body class="mdui-theme-primary-indigo mdui-theme-accent-pink" style="user-select: none;">
+    <div class="mdui-container">
+        <div class="mdui-row" id="texts">
+
+        </div>
+        <br /><br /><br /><br /><br />
+        <div id="textboxes" class="mdui-row" style="position:fixed;bottom:0px;width:120%;left:0;background-color:#eee">
+            <div class="mdui-textfield mdui-col-xs-9" style="">
+                <i class="mdui-icon material-icons">textsms</i>
+                <input class="mdui-textfield-input" type="text" placeholder="Type here..." />
+            </div>
+            <button id="send" onclick="sendMsg()"class="mdui-btn mdui-btn-raised mdui-ripple mdui-color-theme-accent mdui-col-xs-1" style="position:relative;top:10px">Send</button>
+            <div class="mdui-col-xs-12"><br /></div>
+        </div>
+    </div>
+    
+</body>

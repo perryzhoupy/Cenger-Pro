@@ -1,0 +1,27 @@
+{
+  "name": "Cenger Pro",
+  "version": "1.0",
+  "description": "Cenger Pro",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "repository": "https://github.com/perryzhoupy/cenger-pro",
+  "keywords": [
+    "Electron",
+    "cenger"
+  ],
+  "webPreferences": {
+    "nodeIntegration": true,
+    "contextIsolation": false,
+    "enableRemoteModule": true
+  },
+  "author": "perryzhoupy",
+  "license": "GPL3.0",
+  "devDependencies": {
+    "electron": "^20.1.0"
+  },
+  "dependencies": {
+    "@electron/remote": "^2.0.8"
+  }
+}

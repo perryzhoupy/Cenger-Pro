@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <link href="./css/login.css" rel="stylesheet">
+    <link href="./css/mdui.min.css" rel="stylesheet">
+    <script src="./js/mdui.min.js"></script>
+    <script src="./js/jquery.min.js"></script>
+    <title>Login</title>
+</head>
+  <body class="mdui-theme-primary-indigo mdui-theme-accent-pink" style="background-color: rgba(0,0,0,0); user-select: none;">
+      <div id="loginWin" class="mdui-container">
+          <div style=" -webkit-app-region: drag;position:fixed;width:100%;top:1px"><br /><br /><br /><br /><br /><br /><br /></div>
+          <br />
+          <div class="mdui-col-xs-12">
+              <div class="mdui-typo-title"><h2 style="text-align:center">Cenger Pro</h2></div>
+          </div>
+          <div class="mdui-center">
+              <div class="mdui-textfield mdui-textfield-floating-label mdui-col-xs-12" id="serverOut">
+                  <i class="mdui-icon material-icons">cloud</i>
+                  <label class="mdui-textfield-label">Server</label>
+                  <input class="mdui-textfield-input" type="text" id="serverInput" />
+              </div>
+              <div class="mdui-textfield mdui-textfield-floating-label mdui-col-xs-12" id="usernameOut">
+                  <i class="mdui-icon material-icons">account_circle</i>
+                  <label class="mdui-textfield-label">Username</label>
+                  <input class="mdui-textfield-input" type="text" id="usernameInput" />
+              </div>
+              <div class="mdui-textfield mdui-textfield-floating-label mdui-col-xs-12" id="passwordOut">
+                  <i class="mdui-icon material-icons">lock</i>
+                  <label class="mdui-textfield-label">Password</label>
+                  <input class="mdui-textfield-input" type="password" id="passwordInput" />
+              </div>
+          </div>
+          <button class="mdui-fab mdui-color-theme-accent mdui-ripple" id="loginBtn" style="position:fixed;bottom:80px;right:50px">
+              <i class="mdui-icon material-icons">send</i>
+          </button>
+          <button class="mdui-fab mdui-color-theme-accent mdui-ripple" id="exitBtn" style="position:fixed;bottom:80px;left:50px">
+              <i class="mdui-icon material-icons">exit_to_app</i>
+          </button>
+          <div class="mdui-progress mdui-hidden" id="loginProgress" style="position:fixed;bottom:70px;width:80%;left:9%">
+              <div class="mdui-progress-indeterminate"></div>
+          </div>
+      </div>
+    <script src="./renderer.js"></script>
+  </body>
+</html>
