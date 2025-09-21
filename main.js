@@ -98,8 +98,11 @@ ipcMain.on('newChat', function (event, friend,server,username,password) {
             nodeIntegration: true,
             contextIsolation: false,
             enableRemoteModule: true
-        }
+        },
+		minWidth:200,
+		minHeight:400
     });
+	
     chatWins[winCnt].loadFile('chatbox.html');
     chatWinsInfo[winCnt] = {
         server: server,

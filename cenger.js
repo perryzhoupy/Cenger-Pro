@@ -36,7 +36,7 @@ function sendMsg() {
         if (data == '0') {
             mdui.snackbar({
                 message: 'OK',
-                timeout: 1000,
+                timeout: 200,
                 position: 'right-top',
                 onClosed: function () {
                     window.location.reload();
@@ -46,7 +46,7 @@ function sendMsg() {
         } else {
             mdui.snackbar({
                 message: 'Something went wrong.',
-                timeout: 1000,
+                timeout: 200,
                 position: 'right-top',
                 onClosed: function () {
                     window.location.reload();
@@ -80,7 +80,7 @@ function getList() {
 
         } else {
             if (data == '0') {
-                document.write('<div class="mdui-typo-body-1-opacity">You don\'t have a friend. Chat now!</div>');
+                //document.write('<div class="mdui-typo-body-1-opacity">You don\'t have a friend. Chat now!</div>');
             } else {
                 $('ul').removeClass('mdui-hidden');
                 var friends = data.split('\\n');
